@@ -1,0 +1,43 @@
+:release-version: 8.0.0.CR3
+:release-family: 8.0
+
+= Hibernate {release-version}
+Steve Ebersole
+:toc:
+:toclevels: 2
+:awestruct-tags: ["Hibernate ORM", "Releases"]
+:awestruct-layout: blog-post
+
+:orm-docs: https://docs.hibernate.org/orm/{release-family}
+:issues: https://hibernate.atlassian.net/browse
+:release-tag: https://github.com/hibernate/hibernate-orm/releases/tag/{release-version}
+
+Hibernate ORM link:{release-tag}[{release-version}] is the third candidate release of the 8.0 series.
+It is almost entirely bug fixes, concentrated in the areas that are new in 8.0.
+
+[[temporal-and-audit]]
+== Temporal entities and the audit log
+
+History revisions and audit rows are now written as copies of the current row, with history revisions written when the transaction completes.
+This resolves a number of failures involving multiple changes to an entity in one transaction, `IDENTITY` identifiers, lazy attributes, and JDBC batching.
+
+In a `TABLE_PER_CLASS` hierarchy, each concrete class now has its own history table (link:{issues}/HHH-21277[HHH-21277]).
+
+
+[[action-queue]]
+== Graph-based action queue
+
+Fixes for `@SoftDelete` combined with `@Version`, `@PartitionKey`, or `@OptimisticLocking(type = ALL)`, for null partition keys, and for version checks on `TABLE_PER_CLASS` entities.
+
+
+[[more]]
+== And more...
+
+* SQL `MERGE` is now used for entities with `@DynamicInsert` or `@DynamicUpdate` (link:{issues}/HHH-21299[HHH-21299]).
+* `StatelessSession` can upsert `CLOB` and `BLOB` columns on Oracle (link:{issues}/HHH-20835[HHH-20835], link:{issues}/HHH-21162[HHH-21162]).
+* `@TimeZoneStorage(COLUMN)` on a property-access attribute no longer silently loses the value (link:{issues}/HHH-21189[HHH-21189]).
+* Bulk `UPDATE` and `GROUP BY` on a to-one association with a restricted or soft-deleted target now use the foreign key column (link:{issues}/HHH-21067[HHH-21067], link:{issues}/HHH-21078[HHH-21078]).
+* Integrators can replace the lazy loading interceptors of enhanced entities (link:{issues}/HHH-21241[HHH-21241]).
+* The `SqlAstTranslator` extension contract has changed; custom translators need to be rebuilt (link:{issues}/HHH-21242[HHH-21242]).
+
+See the link:{release-tag}[release notes] for the complete list of changes, and the link:{orm-docs}/migration-guide/[migration guide] for changes that may affect an upgrade.
