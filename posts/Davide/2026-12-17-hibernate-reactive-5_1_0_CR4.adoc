@@ -1,0 +1,61 @@
+= Hibernate Reactive 5.1.0.CR4 released
+Davide D'Alto
+:awestruct-tags: [ "Hibernate Reactive", "Releases" ]
+:awestruct-layout: blog-post
+---
+
+:getting-started: https://hibernate.org/reactive/releases/5.1/#getting_started
+:milestone: https://github.com/hibernate/hibernate-reactive/milestone/212?closed=1
+:issues: https://github.com/hibernate/hibernate-reactive/issues
+:migration-guide: https://github.com/hibernate/hibernate-reactive/blob/5.1.0.CR4/migration-guide.adoc
+
+{getting-started}[Hibernate Reactive 5.1.0.CR4] is now available.
+
+It's compatible with https://github.com/hibernate/hibernate-orm/releases/tag/8.0.0.CR3[Hibernate ORM 8.0.0.CR3],
+which is now also the minimum version it supports,
+and with the https://vertx.io/docs/vertx-pg-client/java/[Vert.x SQL client] 5.2.4.
+
+If you need a Hibernate Reactive version compatible with older Hibernate ORM releases or Vert.x releases, you can find
+a https://hibernate.org/reactive/releases/[compatibility matrix] on the Hibernate website.
+
+== What's new
+
+=== Hibernate ORM 8.0.0.CR3
+
+Hibernate Reactive now requires Hibernate ORM 8.0.0.CR3: at startup, it checks the version of Hibernate ORM,
+and fails with an error if it finds an older one.
+See the {migration-guide}#version-check[migration guide].
+
+=== Support for `StatementInspector`
+
+A `StatementInspector`, set with the property `hibernate.session_factory.statement_inspector`,
+now inspects, and can rewrite, the SQL of the statements that the sessions send to the database ({issues}/1700[#1700]).
+Unlike in Hibernate ORM, the SQL it receives contains the parameter markers of the database,
+for example `$1` on PostgreSQL, instead of `?`.
+
+=== Bug fixes
+
+* `@TenantId` now works with the stateless session and with the default connection pool,
+and the tenant restricts the updates and deletes ({issues}/4622[#4622]).
+* With `@DynamicUpdate`, setting all the columns of an optional `@SecondaryTable` to `null` now deletes its row,
+like in Hibernate ORM ({issues}/4697[#4697]).
+* The schema validation now accepts a PostgreSQL `text` column for a `String` attribute ({issues}/4646[#4646]).
+
+If you are upgrading from Hibernate Reactive 4.x, check the {migration-guide}[migration guide].
+
+The full list of changes is available on GitHub in the {milestone}[5.1.0.CR4 milestone].
+
+== How can I get it?
+
+All details are available on the Hibernate Reactive website link:https://hibernate.org/reactive/releases/5.1/#get-it[releases page].
+
+If you are new to Hibernate Reactive, {getting-started}[the official documentation] is a good place to start.
+
+== Feedback, issues, ideas?
+
+To get in touch, you can use the following channels:
+
+* http://stackoverflow.com/questions/tagged/hibernate-reactive[**hibernate-reactive** tag on Stackoverflow] (usage questions)
+* https://discourse.hibernate.org/c/hibernate-reactive[User forum] or the https://hibernate.zulipchat.com/#narrow/stream/132096-hibernate-user[**hibernate-user** stream on Zulip] (usage questions, general feedback)
+* https://github.com/hibernate/hibernate-reactive/issues[Issue tracker] (bug reports, feature requests)
+* http://lists.jboss.org/pipermail/hibernate-dev/[Mailing list] or the https://hibernate.zulipchat.com/#narrow/stream/205413-hibernate-reactive-dev[**hibernate-reactive-dev** stream on Zulip] (development-related discussions)
